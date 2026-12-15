@@ -1,0 +1,11 @@
+# MIMIC-IV data must never be committed to this repository (PhysioNet Data Use
+# Agreement — code and aggregate outputs only, never raw records).
+*.csv
+*.csv.gz
+*.parquet
+hosp/
+icu/
+data/
+.ipynb_checkpoints/
+__pycache__/
+.DS_Store
