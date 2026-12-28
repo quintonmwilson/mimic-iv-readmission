@@ -9,3 +9,13 @@ data/
 .ipynb_checkpoints/
 __pycache__/
 .DS_Store
+
+# Trained models, calibrators and run caches: never commit (derived from credentialed data)
+models/
+figures/
+*.joblib
+*.pt
+*.pkl
+*.db
+xgb_config_cv_*.json
+metrics_summary.json

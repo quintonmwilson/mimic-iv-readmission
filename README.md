@@ -1,13 +1,14 @@
 # MIMIC-IV 30-Day Hospital Readmission
 
-Exploratory analysis of 30-day hospital readmission risk using MIMIC-IV,
-building toward a predictive model with explainable risk drivers.
+Exploratory analysis and a predictive model of 30-day hospital readmission risk
+using MIMIC-IV, with explainable risk drivers.
 
-**Status:** EDA complete, modeling in progress.
+**Status:** EDA and modeling complete.
 
 - **Findings summary:** [`EDA_SUMMARY.md`](./EDA_SUMMARY.md)
 - **Full analysis notebook:** [`notebooks/mimiciv_readmission_eda.ipynb`](./notebooks/mimiciv_readmission_eda.ipynb)
-- **Write-up:** [What 528,000 Hospital Admissions Taught Me About Readmission Risk](https://medium.com/@theinvestorq/what-528-000-hospital-admissions-taught-me-about-readmission-risk-b1d89d222d10) (Medium)
+- **Modeling notebook (XGBoost, calibration, SHAP, neural-net challenger):** [`notebooks/mimiciv_readmission_xgboost_nn.ipynb`](./notebooks/mimiciv_readmission_xgboost_nn.ipynb)
+- **EDA write-up:** [What 528,000 Hospital Admissions Taught Me About Readmission Risk](https://medium.com/@theinvestorq/what-528-000-hospital-admissions-taught-me-about-readmission-risk-b1d89d222d10) (Medium)
 
 ## Data and Governance
 
@@ -39,7 +40,27 @@ components of a new research resource for complex physiologic signals.
 Circulation, 101(23), e215–e220.
 ```
 
-## Next
+## Modeling Results
 
-A modeling notebook (XGBoost / Random Forest with SHAP explainability) built
-on this cohort, with a companion write-up.
+Time-based, patient-level split: trained on admissions from 2008 to 2016, tested on
+2017 to 2022 (107,047 admissions, 18.3% readmitted; no patient appears in both sets).
+All figures below are aggregate; groups under 200 admissions are suppressed.
+
+| Model | Test AUROC | Test AUPRC |
+|---|---|---|
+| Logistic regression | 0.724 | 0.393 |
+| XGBoost (calibrated) | 0.750 (95% CI 0.745 to 0.754) | 0.439 |
+| Neural net (5-seed average) | 0.751 | 0.445 |
+| XGBoost + neural net blend | 0.753 (+0.0030 vs XGBoost, CI +0.0025 to +0.0037) | 0.447 |
+
+- Calibration: class weighting inflated raw scores (mean 27.7% vs 18.3% observed); isotonic
+  recalibration on out-of-fold training predictions fixed it (Brier 0.1380 to 0.1277).
+- Feature groups: primary diagnosis contributes most (0.0163 AUROC), then prior utilization (0.0091).
+- Flagging the top 10% of predicted risk gives 53% precision and captures 29% of readmissions.
+- Race and insurance: almost all of the race effect comes from the "Unknown" category (7% observed
+  readmission), which looks like a data-recording pattern, not a patient difference.
+- Limits: one medical center, one temporal holdout that includes the pandemic years, and readmissions
+  elsewhere are not captured. Not a validated clinical tool.
+
+Figures are in [`assets/modeling/`](./assets/modeling/). Trained models and run caches are
+excluded from the repository by design.
