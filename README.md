@@ -9,6 +9,7 @@ using MIMIC-IV, with explainable risk drivers.
 - **Full analysis notebook:** [`notebooks/mimiciv_readmission_eda.ipynb`](./notebooks/mimiciv_readmission_eda.ipynb)
 - **Modeling notebook (XGBoost, calibration, SHAP, neural-net challenger):** [`notebooks/mimiciv_readmission_xgboost_nn.ipynb`](./notebooks/mimiciv_readmission_xgboost_nn.ipynb)
 - **EDA write-up:** [What 528,000 Hospital Admissions Taught Me About Readmission Risk](https://medium.com/@theinvestorq/what-528-000-hospital-admissions-taught-me-about-readmission-risk-b1d89d222d10) (Medium)
+- **Modeling write-up:** [Predicting 30-Day Hospital Readmissions: What 528,000 Admissions Say About Which Signals Matter](https://medium.com/@theinvestorq/predicting-30-day-hospital-readmissions-what-528-000-admissions-say-about-which-signals-matter-a4f2788c3f35) (Medium)
 
 ## Data and Governance
 
