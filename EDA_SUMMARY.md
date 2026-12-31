@@ -191,5 +191,3 @@ Circulation, 101(23), e215–e220.
 
 ---
 
-*Next: a readmission model built on this cohort (notebook + write-up,
-linked here once published).*
